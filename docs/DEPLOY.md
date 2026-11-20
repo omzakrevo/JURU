@@ -45,3 +45,14 @@ Prérequis : agrément/partenariat réglementaire, contrat SAS Pay (Orange Money
 (contrats, signature électronique, taux, KYC/AML), tests en bac à sable fournisseur, revue de sécurité externe, procédure DBA
 documentée et double validée pour passer `payments_live_enabled` à `true`, orchestration des flux réels autour de `SasPayGateway` (déjà implémentée : collect = dépôt via softpay/checkout, disburse = retrait via payouts, webhook signé, getStatus) : file de collecte prêteur, retraits emprunteur, mise à jour des statuts et écritures comptables après revérification serveur, rapprochement,
 rapprochement quotidien automatisé.
+
+## Déploiement sur VPS (Docker + HTTPS automatique)
+Dossier `deploy/` : `Dockerfile`, `docker-compose.yml` (application + Caddy/Let's Encrypt), `deploy.sh`.
+Sur le VPS (Docker et Docker Compose installés, ports 80/443 ouverts, DNS du domaine pointant vers le serveur) :
+```bash
+git clone <URL du dépôt> juru && cd juru
+git checkout claude/cool-euler-9p8jt0      # tant que la PR n'est pas fusionnée
+cp deploy/.env.example deploy/.env && nano deploy/.env
+./deploy/deploy.sh
+```
+Mise à jour : `./deploy/deploy.sh` (git pull + reconstruction). `deploy/.env` n'est jamais commité.

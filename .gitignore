@@ -10,3 +10,6 @@ build/
 .dart_tool/
 supabase/.temp/
 supabase/.branches/
+
+# Déploiement VPS : secrets
+deploy/.env
